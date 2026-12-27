@@ -107,7 +107,7 @@ textarea{resize:vertical;min-height:85px}
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbzZER_alGitXWsU9wORWxFC-2Kra7dhV96VRQQJN8AhvRUt-pQLL8Tk6DdnvH5lijpofw/exec";
+const API_URL = "https://google.com";
 
 const MAPAS = [
   { nome: "Mina Rochosa", modo: "Pique-Gema", icone: "💎" },
@@ -126,29 +126,38 @@ const MAPAS = [
 
 let sels = [];
 let senhaStaffAtual = "";
-const grid = document.getElementById("grid"), cnt = document.getElementById("cnt"), msg = document.getElementById("msg"), selSlot = document.getElementById("sl");
-const avisar = (t, c) => { msg.textContent = t; msg.className = "msg " + c; msg.style.display = "block"; };
+const grid = document.getElementById("grid");
+const cnt = document.getElementById("cnt");
+const msg = document.getElementById("msg");
+const selSlot = document.getElementById("sl");
 
-const render = () => {
+function avisar(t, c) {
+  msg.textContent = t;
+  msg.className = "msg " + c;
+  msg.style.display = "block";
+}
+
+function render() {
   cnt.textContent = sels.length + " / 3";
-  document.querySelectorAll(".card").forEach((el, i) => {
-    const p = sels.findIndex(m => m.nome === MAPAS[i].nome);
+  document.querySelectorAll(".card").forEach(function(el, i) {
+    const p = sels.findIndex(function(m) { return m.nome === MAPAS[i].nome; });
     el.classList.toggle("sel", p !== -1);
     el.querySelector(".tag").textContent = p !== -1 ? "Mapa " + (p + 1) : "";
   });
-};
+}
 
-MAPAS.forEach(m => {
+MAPAS.forEach(function(m) {
   const d = document.createElement("div");
   d.className = "card";
-  d.innerHTML = `<span class="tag"></span><div class="icone-modo">${m.icone}</div><div class="nome">${m.nome}</div><div class="modo">${m.modo}</div>`;
-  d.onclick = () => {
+  d.innerHTML = '<span class="tag"></span><div class="icone-modo">' + m.icone + '</div><div class="nome">' + m.nome + '</div><div class="modo">' + m.modo + '</div>';
+  d.onclick = function() {
     msg.style.display = "none";
-    const idx = sels.findIndex(x => x.nome === m.nome);
-    if (idx !== -1) sels.splice(idx, 1);
-    else {
+    const idx = sels.findIndex(function(x) { return x.nome === m.nome; });
+    if (idx !== -1) {
+      sels.splice(idx, 1);
+    } else {
       if (sels.length >= 3) return avisar("⚠️ Máximo de 3 mapas!", "err");
-      if (sels.some(x => x.modo === m.modo)) return avisar("⚠️ Modo " + m.modo + " já escolhido! Selecione 3 modos diferentes.", "err");
+      if (sels.some(function(x) { return x.modo === m.modo; })) return avisar("⚠️ Modo " + m.modo + " já escolhido! Selecione 3 modos diferentes.", "err");
       sels.push(m);
     }
     render();
@@ -167,23 +176,20 @@ async function atualizarSlots() {
       const opt = document.createElement("option");
       opt.value = nomeTime;
       if (ocupados.includes(nomeTime)) {
-        opt.textContent = `${nomeTime} — ❌ OCUPADO`;
+        opt.textContent = nomeTime + " — ❌ OCUPADO";
         opt.disabled = true;
       } else {
-        opt.textContent = `${nomeTime} — ✅ Livre`;
+        opt.textContent = nomeTime + " — ✅ Livre";
       }
       selSlot.appendChild(opt);
     }
-  } catch {
+  } catch (err) {
     selSlot.innerHTML = '<option value="">Selecione o número do time...</option>';
     for (let i = 1; i <= 12; i++) {
       const nomeTime = "Time " + String(i).padStart(2, "0");
-      selSlot.innerHTML += `<option value="${nomeTime}">${nomeTime}</option>`;
+      selSlot.innerHTML += '<option value="' + nomeTime + '">' + nomeTime + '</option>';
     }
   }
 }
 atualizarSlots();
 
-document.getElementById("frm").onsubmit = async e => {
-  e.preventDefault();
-  if (localStorage.getItem("jx_ja_enviou") === "sim") {
