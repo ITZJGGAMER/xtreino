@@ -20,15 +20,15 @@ label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#f1f5
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3f1d28;background:#09070a;color:#fff;font-size:15px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.3)}
 textarea{resize:vertical;min-height:85px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:8px}
-.card{background:#09070a;border:2px solid #2e151e;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;position:relative;transition:.15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
+.card{background:#09070a;border:2px solid #2e151e;border-radius:12px;padding:8px;text-align:center;cursor:pointer;position:relative;transition:.15s}
 .card:hover{border-color:#7f1d1d}
 .card.sel{border-color:#ef4444;background:#260e14;box-shadow:0 0 14px rgba(239,68,68,0.35)}
 .tag{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;font-weight:900;font-size:10px;padding:2px 7px;border-radius:99px;display:none}
 .card.sel .tag{display:block}
-.icone-modo{width:54px;height:54px;margin:6px auto 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#1c1221;border:1px solid #4c1d3d}
-.nome{font-weight:700;font-size:13px;color:#fff}
-.modo{font-size:11px;color:#f87171;margin-top:3px;font-weight:600}
+.card img{width:100%;height:140px;object-fit:contain;border-radius:8px;background:#161019;padding:4px}
+.nome{font-weight:700;font-size:13px;color:#fff;margin-top:6px}
+.modo{font-size:11px;color:#f87171;margin-top:2px;font-weight:600}
 .btn-main{width:100%;padding:15px;margin-top:16px;border:none;border-radius:12px;background:linear-gradient(90deg,#b91c1c,#ef4444);color:#fff;font-size:16px;font-weight:800;letter-spacing:0.5px;cursor:pointer;box-shadow:0 4px 15px rgba(220,38,38,0.4)}
 .btn-main:hover{filter:brightness(1.1)}
 .btn-main:disabled{background:#3f3f46;color:#a1a1aa;box-shadow:none}
@@ -72,18 +72,18 @@ textarea{resize:vertical;min-height:85px}
 <script>
 const API_URL = "https://google.com";
 const MAPAS = [
-  { nome: "Mina Rochosa", modo: "Pique-Gema", icone: "💎" },
-  { nome: "Arco Duplo", modo: "Pique-Gema", icone: "💎" },
-  { nome: "Campos Ardentes", modo: "Fute-Brawl", icone: "⚽" },
-  { nome: "Estádio Brawl", modo: "Fute-Brawl", icone: "⚽" },
-  { nome: "Estrela Cadente", modo: "Caça-Estrelas", icone: "⭐" },
-  { nome: "Bolo em Camadas", modo: "Caça-Estrelas", icone: "⭐" },
-  { nome: "Zona Segura", modo: "Roubo", icone: "💰" },
-  { nome: "Ponte Inalcançável", modo: "Roubo", icone: "💰" },
-  { nome: "Anel de Fogo", modo: "Zona Estratégica", icone: "🚩" },
-  { nome: "Besouros Brigões", modo: "Zona Estratégica", icone: "🚩" },
-  { nome: "Descampado", modo: "Nocaute", icone: "💀" },
-  { nome: "Rocha da Belle", modo: "Nocaute", icone: "💀" }
+  { nome: "Mina Rochosa", modo: "Pique-Gema", img: "https://nocookie.net" },
+  { nome: "Arco Duplo", modo: "Pique-Gema", img: "https://nocookie.net" },
+  { nome: "Palco Central", modo: "Fute-Brawl", img: "https://gstatic.com" },
+  { nome: "Drible Triplo", modo: "Fute-Brawl", img: "https://gstatic.com" },
+  { nome: "Zona Segura", modo: "Roubo", img: "https://gstatic.com" },
+  { nome: "Ponte Inalcançável", modo: "Roubo", img: "https://gstatic.com" },
+  { nome: "Esconderijo", modo: "Caça-Estrelas", img: "https://gstatic.com" },
+  { nome: "Estrela Cadente", modo: "Caça-Estrelas", img: "https://gstatic.com" },
+  { nome: "Anel de Fogo", modo: "Zona Estratégica", img: "https://gstatic.com" },
+  { nome: "Besouros Brigões", modo: "Zona Estratégica", img: "https://gstatic.com" },
+  { nome: "Descampado", modo: "Nocaute", img: "https://gstatic.com" },
+  { nome: "Rocha da Belle", modo: "Nocaute", img: "https://gstatic.com" }
 ];
 let sels = new Array();
 let senhaStaffAtual = "";
@@ -100,7 +100,7 @@ function render() {
 MAPAS.forEach(function(m) {
   const d = document.createElement("div");
   d.className = "card";
-  d.innerHTML = '<span class="tag"></span><div class="icone-modo">' + m.icone + '</div><div class="nome">' + m.nome + '</div><div class="modo">' + m.modo + '</div>';
+  d.innerHTML = '<span class="tag"></span><img src="' + m.img + '" alt="' + m.nome + '" referrerpolicy="no-referrer"><div class="nome">' + m.nome + '</div><div class="modo">' + m.modo + '</div>';
   d.onclick = function() {
     msg.style.display = "none";
     const idx = sels.findIndex(function(x) { return x.nome === m.nome; });
@@ -151,7 +151,7 @@ document.getElementById("frm").onsubmit = async function(e) {
         lider: document.getElementById("cap").value.trim(),
         membros: document.getElementById("membros").value.trim(),
         slot: selSlot.value,
-        mapas: sels.map(function(m) { return m.icone + " " + m.nome + " (" + m.modo + ")"; })
+        mapas: sels.map(function(m) { return m.nome + " (" + m.modo + ")"; })
       })
     });
     const res = await r.json();
