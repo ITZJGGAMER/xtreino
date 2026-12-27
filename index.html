@@ -3,106 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>X-Treino Brawl Stars — Inscrição</title>
+<title>Madevil MANOR • X-Treino Brawl Stars</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{margin:0;padding:16px;background:#0f131a;color:#f1f5f9;display:flex;justify-content:center}
-.box{width:100%;max-width:650px;background:#18202c;border-radius:16px;padding:20px;border:2px solid #2b384d}
-h1{margin:0 0 6px;font-size:22px;text-align:center;color:#ffbe0b}
-.sub{margin:0 0 18px;text-align:center;font-size:14px;color:#94a3b8}
-.alerta-wo{background:#2a1b12;border:1px solid #f59e0b;color:#fde68a;padding:12px;border-radius:10px;font-size:13px;line-height:1.45;margin-bottom:16px}
+*{box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif}
+body{margin:0;padding:16px;background:#09070a;color:#f8fafc;display:flex;justify-content:center}
+.box{width:100%;max-width:650px;background:#120d14;border-radius:18px;overflow:hidden;border:2px solid #991b1b;box-shadow:0 0 30px rgba(220,38,38,0.25)}
+.banner{width:100%;max-height:210px;object-fit:cover;display:block;border-bottom:2px solid #dc2626}
+.conteudo{padding:20px}
+h1{margin:0 0 4px;font-size:23px;text-align:center;color:#fff;text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 12px rgba(239,68,68,0.7)}
+.sub{margin:0 0 18px;text-align:center;font-size:13px;color:#fca5a5;font-weight:600}
+.alerta-wo{background:#240d11;border:1px solid #dc2626;color:#fecaca;padding:12px;border-radius:12px;font-size:13px;line-height:1.45;margin-bottom:16px}
 .campo{margin-bottom:15px}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-.dica{font-size:12px;color:#94a3b8;margin-top:4px}
-.cnt{float:right;color:#ffbe0b}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f131a;color:#fff;font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#f1f5f9}
+.dica{font-size:12px;color:#a1a1aa;margin-top:4px}
+.cnt{float:right;color:#ef4444;font-weight:800}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3f1d28;background:#09070a;color:#fff;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.3)}
 textarea{resize:vertical;min-height:85px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:8px}
-.card{background:#0f131a;border:2px solid #2b384d;border-radius:12px;padding:8px;text-align:center;cursor:pointer;position:relative;transition:.15s}
-.card.sel{border-color:#ffbe0b;background:#262216}
-.tag{position:absolute;top:10px;right:10px;background:#ffbe0b;color:#000;font-weight:900;font-size:11px;padding:2px 7px;border-radius:99px;display:none}
+.card{background:#09070a;border:2px solid #2e151e;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;position:relative;transition:.15s}
+.card:hover{border-color:#7f1d1d}
+.card.sel{border-color:#ef4444;background:#260e14;box-shadow:0 0 14px rgba(239,68,68,0.35)}
+.tag{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;font-weight:900;font-size:10px;padding:2px 7px;border-radius:99px;display:none}
 .card.sel .tag{display:block}
-.card img{width:100%;height:115px;object-fit:contain;border-radius:8px;background:#141b26;padding:4px}
-.nome{font-weight:700;font-size:13px;margin-top:6px}
-.modo{font-size:11px;color:#ffbe0b;margin-top:2px}
-button{width:100%;padding:14px;margin-top:16px;border:none;border-radius:12px;background:#ffbe0b;color:#0f131a;font-size:16px;font-weight:800;cursor:pointer}
-button:disabled{background:#475569;color:#94a3b8}
+.icone-modo{width:54px;height:54px;margin:6px auto 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#1c1221;border:1px solid #4c1d3d}
+.nome{font-weight:700;font-size:13px;color:#fff}
+.modo{font-size:11px;color:#f87171;margin-top:3px;font-weight:600}
+.btn-main{width:100%;padding:15px;margin-top:16px;border:none;border-radius:12px;background:linear-gradient(90deg,#b91c1c,#ef4444);color:#fff;font-size:16px;font-weight:800;letter-spacing:0.5px;cursor:pointer;box-shadow:0 4px 15px rgba(220,38,38,0.4)}
+.btn-main:hover{filter:brightness(1.1)}
+.btn-main:disabled{background:#3f3f46;color:#a1a1aa;box-shadow:none}
 .msg{margin-top:14px;padding:12px;border-radius:10px;text-align:center;font-weight:700;font-size:14px;display:none}
 .ok{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
 .err{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444}
+.rodape{margin-top:22px;padding-top:14px;border-top:1px solid #2e151e;text-align:center}
+.btn-staff{background:transparent;border:1px solid #4c1d3d;color:#a1a1aa;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer}
+.btn-staff:hover{color:#fff;border-color:#ef4444}
+#painelStaff{display:none;margin-top:18px;background:#09070a;border:1px solid #dc2626;border-radius:14px;padding:16px}
+.staff-titulo{font-size:16px;font-weight:800;color:#ef4444;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.placar-item{display:flex;justify-content:space-between;padding:8px 10px;background:#161019;border-radius:8px;margin-bottom:6px;font-size:13px;border-left:3px solid #ef4444}
+.equipe-item{padding:10px;background:#161019;border-radius:8px;margin-bottom:8px;font-size:12px;line-height:1.5;border:1px solid #2e151e}
+.btn-zerar{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;padding:10px;width:100%;border-radius:8px;font-weight:700;cursor:pointer;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="box">
-  <h1>🏆 X-TREINO BRAWL STARS</h1>
-  <p class="sub">12 Times • Melhor de 3 (MD3) • Modos Ranqueados</p>
+  <img src="banner.png" alt="Madevil MANOR" class="banner" onerror="this.style.display='none'">
+  <div class="conteudo">
+    <h1>🎸 MADEVIL MANOR • X-TREINO</h1>
+    <p class="sub">12 Equipes • Melhor de 3 (MD3) • Modos Ranqueados</p>
 
-  <div class="alerta-wo">
-    ⚠️ <strong>ATENÇÃO LÍDERES:</strong> O líder informado abaixo será convocado na hora da partida e é responsável por reunir sua equipe no canal. Caso o líder ou o time não compareça no horário, a equipe toma <strong>W.O.</strong>!
+    <div class="alerta-wo">
+      ⚠️ <strong>ATENÇÃO LÍDERES:</strong> O líder informado abaixo será convocado na hora da partida e é responsável por reunir sua equipe no canal. Caso o líder ou o time não compareça no horário, a equipe toma <strong>W.O.</strong>!
+    </div>
+
+    <form id="frm">
+      <div class="campo">
+        <label>Nome da Equipe *</label>
+        <input type="text" id="eq" placeholder="Ex: Madevil Squad" required>
+      </div>
+
+      <div class="campo">
+        <label>@ ou ID do Líder no Discord *</label>
+        <input type="text" id="cap" placeholder="Ex: @JxGabDev ou 123456789012345678" required>
+        <div class="dica">Apenas 1 inscrição permitida por líder e por aparelho.</div>
+      </div>
+
+      <div class="campo">
+        <label>@ ou ID de TODOS os Membros da Equipe *</label>
+        <textarea id="membros" placeholder="Coloque o @ ou ID de cada jogador (incluindo reservas, se houver):&#10;1. @Jogador1&#10;2. @Jogador2&#10;3. @Jogador3&#10;Reserva: @Jogador4" required></textarea>
+        <div class="dica">Cadastre todos os titulares e possíveis reservas para evitar problemas de última hora.</div>
+      </div>
+
+      <div class="campo">
+        <label>Número da Equipe (1 a 12) *</label>
+        <select id="sl" required>
+          <option value="">Carregando vagas disponíveis...</option>
+        </select>
+        <div class="dica">Times já escolhidos aparecem bloqueados automaticamente.</div>
+      </div>
+
+      <div class="campo">
+        <label>Votação MD3 (3 modos diferentes) * <span class="cnt" id="cnt">0 / 3</span></label>
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <button type="submit" class="btn-main" id="btn">🔥 REGISTRAR EQUIPE</button>
+      <div id="msg" class="msg"></div>
+    </form>
+
+    <div class="rodape">
+      <button type="button" class="btn-staff" onclick="abrirStaff()">🔒 Painel Staff</button>
+    </div>
+
+    <div id="painelStaff">
+      <div class="staff-titulo">
+        <span>🛡️ CONTROLE STAFF • MADEVIL</span>
+        <button type="button" class="btn-staff" onclick="carregarDadosStaff()">🔄 Atualizar</button>
+      </div>
+      <div id="conteudoStaff" style="font-size:13px;color:#cbd5e1">Carregando dados...</div>
+      <button type="button" class="btn-zerar" onclick="zerarRodada()">🗑️ Zerar Rodada (Limpar Planilha)</button>
+    </div>
   </div>
-
-  <form id="frm">
-    <div class="campo">
-      <label>Nome da Equipe *</label>
-      <input type="text" id="eq" placeholder="Ex: Insanity Team" required>
-    </div>
-
-    <div class="campo">
-      <label>@ ou ID do Líder no Discord *</label>
-      <input type="text" id="cap" placeholder="Ex: @itz_jggamer ou 123456789012345678" required>
-      <div class="dica">Cada líder pode registrar apenas 1 equipe por rodada.</div>
-    </div>
-
-    <div class="campo">
-      <label>@ ou ID de TODOS os Membros da Equipe *</label>
-      <textarea id="membros" placeholder="Coloque o @ ou ID de cada jogador (incluindo reservas, se houver):&#10;1. @Jogador1&#10;2. @Jogador2&#10;3. @Jogador3&#10;Reserva: @Jogador4" required></textarea>
-      <div class="dica">Cadastre todos os titulares e possíveis reservas para evitar problemas de última hora.</div>
-    </div>
-
-    <div class="campo">
-      <label>Número da Equipe (1 a 12) *</label>
-      <select id="sl" required>
-        <option value="">Selecione o número do time...</option>
-        <option>Time 01</option><option>Time 02</option><option>Time 03</option>
-        <option>Time 04</option><option>Time 05</option><option>Time 06</option>
-        <option>Time 07</option><option>Time 08</option><option>Time 09</option>
-        <option>Time 10</option><option>Time 11</option><option>Time 12</option>
-      </select>
-      <div class="dica">Confira no canal de logs se o número escolhido já não foi registrado antes!</div>
-    </div>
-
-    <div class="campo">
-      <label>Votação MD3 (3 modos diferentes) * <span class="cnt" id="cnt">0 / 3</span></label>
-      <div class="grid" id="grid"></div>
-    </div>
-
-    <button type="submit" id="btn">🚀 REGISTRAR EQUIPE</button>
-    <div id="msg" class="msg"></div>
-  </form>
 </div>
-<script>
-const WEBHOOK = "https://discord.com/api/webhooks/1586587562875818104/xynZOw_CGLX5FYIwjUH9ZxBt7snCDQyvTNR_5QInTvRDu28rHA7nZjwkqBKSip8g78WE";
-const CDN = "https://brawlify.com";
 
-// MAPAS COM ID OFICIAL DO BRAWLIFY (EDITE AQUI QUANDO A ROTAÇÃO MUDAR)
+<script>
+const API_URL = "https://google.com";
+
+// MAPAS RANQUEADOS (EDITE AQUI SEMPRE QUE A ROTAÇÃO MUDAR)
 const MAPAS = [
-  { nome: "Mina Rochosa", modo: "Pique-Gema", id: "15000007" },
-  { nome: "Arco Duplo", modo: "Pique-Gema", id: "15000010" },
-  { nome: "Campos Ardentes", modo: "Fute-Brawl", id: "15000024" },
-  { nome: "Estádio Brawl", modo: "Fute-Brawl", id: "15000050" },
-  { nome: "Estrela Cadente", modo: "Caça-Estrelas", id: "15000005" },
-  { nome: "Bolo em Camadas", modo: "Caça-Estrelas", id: "15000082" },
-  { nome: "Zona Segura", modo: "Roubo", id: "15000019" },
-  { nome: "Ponte Inalcançável", modo: "Roubo", id: "15000072" },
-  { nome: "Anel de Fogo", modo: "Zona Estratégica", id: "15000300" },
-  { nome: "Besouros Brigões", modo: "Zona Estratégica", id: "15000306" },
-  { nome: "Descampado", modo: "Nocaute", id: "15000368" },
-  { nome: "Rocha da Belle", modo: "Nocaute", id: "15000367" }
+  { nome: "Mina Rochosa", modo: "Pique-Gema", icone: "💎" },
+  { nome: "Arco Duplo", modo: "Pique-Gema", icone: "💎" },
+  { nome: "Campos Ardentes", modo: "Fute-Brawl", icone: "⚽" },
+  { nome: "Estádio Brawl", modo: "Fute-Brawl", icone: "⚽" },
+  { nome: "Estrela Cadente", modo: "Caça-Estrelas", icone: "⭐" },
+  { nome: "Bolo em Camadas", modo: "Caça-Estrelas", icone: "⭐" },
+  { nome: "Zona Segura", modo: "Roubo", icone: "💰" },
+  { nome: "Ponte Inalcançável", modo: "Roubo", icone: "💰" },
+  { nome: "Anel de Fogo", modo: "Zona Estratégica", icone: "🚩" },
+  { nome: "Besouros Brigões", modo: "Zona Estratégica", icone: "🚩" },
+  { nome: "Descampado", modo: "Nocaute", icone: "💀" },
+  { nome: "Rocha da Belle", modo: "Nocaute", icone: "💀" }
 ];
 
 let sels = [];
-const grid = document.getElementById("grid"), cnt = document.getElementById("cnt"), msg = document.getElementById("msg");
+let senhaStaffAtual = "";
+const grid = document.getElementById("grid"), cnt = document.getElementById("cnt"), msg = document.getElementById("msg"), selSlot = document.getElementById("sl");
 const avisar = (t, c) => { msg.textContent = t; msg.className = "msg " + c; msg.style.display = "block"; };
+
 const render = () => {
   cnt.textContent = sels.length + " / 3";
   document.querySelectorAll(".card").forEach((el, i) => {
@@ -115,7 +142,7 @@ const render = () => {
 MAPAS.forEach(m => {
   const d = document.createElement("div");
   d.className = "card";
-  d.innerHTML = `<span class="tag"></span><img src="${CDN}${m.id}.png" alt="${m.nome}" loading="lazy"><div class="nome">${m.nome}</div><div class="modo">${m.modo}</div>`;
+  d.innerHTML = `<span class="tag"></span><div class="icone-modo">${m.icone}</div><div class="nome">${m.nome}</div><div class="modo">${m.modo}</div>`;
   d.onclick = () => {
     msg.style.display = "none";
     const idx = sels.findIndex(x => x.nome === m.nome);
@@ -130,49 +157,31 @@ MAPAS.forEach(m => {
   grid.appendChild(d);
 });
 
-document.getElementById("frm").onsubmit = async e => {
-  e.preventDefault();
-  const lider = document.getElementById("cap").value.trim().toLowerCase();
-  const registrados = JSON.parse(localStorage.getItem("jx_lideres") || "[]");
-
-  if (registrados.includes(lider)) {
-    return avisar("⚠️ Este líder já registrou uma equipe! Não é permitido registrar mais de um time.", "err");
-  }
-  if (sels.length !== 3) return avisar("⚠️ Selecione exatamente 3 mapas (3 modos diferentes)!", "err");
-
-  const btn = document.getElementById("btn");
-  btn.disabled = true; btn.textContent = "Enviando...";
-  const agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
-  const mapasTxt = sels.map((m, i) => `**${i + 1}º Mapa:** ${m.nome} *(${m.modo})*`).join("\n");
-
+async function atualizarSlots() {
   try {
-    const r = await fetch(WEBHOOK, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username: "Sistema X-Treino",
-        embeds: [{
-          title: "🏆 NOVA EQUIPE REGISTRADA — X-TREINO (MD3)",
-          color: 16753920,
-          fields: [
-            { name: "🛡️ Equipe", value: document.getElementById("eq").value.trim(), inline: true },
-            { name: "🔢 Número", value: document.getElementById("sl").value, inline: true },
-            { name: "👑 Líder (Convocação / W.O.)", value: document.getElementById("cap").value.trim(), inline: false },
-            { name: "👥 Membros e Reservas", value: document.getElementById("membros").value.trim(), inline: false },
-            { name: "🗺️ Votação MD3", value: mapasTxt, inline: false }
-          ],
-          footer: { text: "Registrado em: " + agora }
-        }]
-      })
-    });
-    if (!r.ok) throw 0;
-    registrados.push(lider);
-    localStorage.setItem("jx_lideres", JSON.stringify(registrados));
-    avisar("✅ Equipe registrada!", "ok");
-    e.target.reset(); sels = []; render();
-  } catch { avisar("❌ Erro ao enviar. Tente novamente.", "err"); }
-  finally { btn.disabled = false; btn.textContent = "🚀 REGISTRAR EQUIPE"; }
-};
-</script>
-</body>
-</html>
+    const r = await fetch(API_URL);
+    const data = await r.json();
+    const ocupados = data.slotsOcupados || [];
+    selSlot.innerHTML = '<option value="">Selecione o número do time...</option>';
+    for (let i = 1; i <= 12; i++) {
+      const nomeTime = "Time " + String(i).padStart(2, "0");
+      const opt = document.createElement("option");
+      opt.value = nomeTime;
+      if (ocupados.includes(nomeTime)) {
+        opt.textContent = `${nomeTime} — ❌ OCUPADO`;
+        opt.disabled = true;
+      } else {
+        opt.textContent = `${nomeTime} — ✅ Livre`;
+      }
+      selSlot.appendChild(opt);
+    }
+  } catch {
+    selSlot.innerHTML = '<option value="">Selecione o número do time...</option>';
+    for (let i = 1; i <= 12; i++) {
+      const nomeTime = "Time " + String(i).padStart(2, "0");
+      selSlot.innerHTML += `<option value="${nomeTime}">${nomeTime}</option>`;
+    }
+  }
+}
+atualizarSlots();
+
