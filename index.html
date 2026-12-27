@@ -51,64 +51,26 @@ textarea{resize:vertical;min-height:85px}
   <div class="conteudo">
     <h1>🎸 MADEVIL MANOR • X-TREINO</h1>
     <p class="sub">12 Equipes • Melhor de 3 (MD3) • Modos Ranqueados</p>
-
-    <div class="alerta-wo">
-      ⚠️ <strong>ATENÇÃO LÍDERES:</strong> O líder informado abaixo será convocado na hora da partida e é responsável por reunir sua equipe no canal. Caso o líder ou o time não compareça no horário, a equipe toma <strong>W.O.</strong>!
-    </div>
-
+    <div class="alerta-wo">⚠️ <strong>ATENÇÃO LÍDERES:</strong> O líder informado abaixo será convocado na hora da partida e é responsável por reunir sua equipe no canal. Caso o líder ou o time não compareça no horário, a equipe toma <strong>W.O.</strong>!</div>
     <form id="frm">
-      <div class="campo">
-        <label>Nome da Equipe *</label>
-        <input type="text" id="eq" placeholder="Ex: Madevil Squad" required>
-      </div>
-
-      <div class="campo">
-        <label>@ ou ID do Líder no Discord *</label>
-        <input type="text" id="cap" placeholder="Ex: @JxGabDev ou 123456789012345678" required>
-        <div class="dica">Apenas 1 inscrição permitida por líder e por aparelho.</div>
-      </div>
-
-      <div class="campo">
-        <label>@ ou ID de TODOS os Membros da Equipe *</label>
-        <textarea id="membros" placeholder="Coloque o @ ou ID de cada jogador (incluindo reservas, se houver):&#10;1. @Jogador1&#10;2. @Jogador2&#10;3. @Jogador3&#10;Reserva: @Jogador4" required></textarea>
-        <div class="dica">Cadastre todos os titulares e possíveis reservas para evitar problemas de última hora.</div>
-      </div>
-
-      <div class="campo">
-        <label>Número da Equipe (1 a 12) *</label>
-        <select id="sl" required>
-          <option value="">Carregando vagas disponíveis...</option>
-        </select>
-        <div class="dica">Times já escolhidos aparecem bloqueados automaticamente.</div>
-      </div>
-
-      <div class="campo">
-        <label>Votação MD3 (3 modos diferentes) * <span class="cnt" id="cnt">0 / 3</span></label>
-        <div class="grid" id="grid"></div>
-      </div>
-
+      <div class="campo"><label>Nome da Equipe *</label><input type="text" id="eq" placeholder="Ex: Madevil Squad" required></div>
+      <div class="campo"><label>@ ou ID do Líder no Discord *</label><input type="text" id="cap" placeholder="Ex: @JxGabDev ou 123456789012345678" required><div class="dica">Apenas 1 inscrição permitida por líder e por aparelho.</div></div>
+      <div class="campo"><label>@ ou ID de TODOS os Membros da Equipe *</label><textarea id="membros" placeholder="1. @Jogador1&#10;2. @Jogador2&#10;3. @Jogador3&#10;Reserva: @Jogador4" required></textarea><div class="dica">Cadastre todos os titulares e possíveis reservas.</div></div>
+      <div class="campo"><label>Número da Equipe (1 a 12) *</label><select id="sl" required><option value="">Carregando vagas...</option></select><div class="dica">Times já escolhidos aparecem bloqueados automaticamente.</div></div>
+      <div class="campo"><label>Votação MD3 (3 modos diferentes) * <span class="cnt" id="cnt">0 / 3</span></label><div class="grid" id="grid"></div></div>
       <button type="submit" class="btn-main" id="btn">🔥 REGISTRAR EQUIPE</button>
       <div id="msg" class="msg"></div>
     </form>
-
-    <div class="rodape">
-      <button type="button" class="btn-staff" onclick="abrirStaff()">🔒 Painel Staff</button>
-    </div>
-
+    <div class="rodape"><button type="button" class="btn-staff" onclick="abrirStaff()">🔒 Painel Staff</button></div>
     <div id="painelStaff">
-      <div class="staff-titulo">
-        <span>🛡️ CONTROLE STAFF • MADEVIL</span>
-        <button type="button" class="btn-staff" onclick="carregarDadosStaff()">🔄 Atualizar</button>
-      </div>
+      <div class="staff-titulo"><span>🛡️ CONTROLE STAFF • MADEVIL</span><button type="button" class="btn-staff" onclick="carregarDadosStaff()">🔄 Atualizar</button></div>
       <div id="conteudoStaff" style="font-size:13px;color:#cbd5e1">Carregando dados...</div>
       <button type="button" class="btn-zerar" onclick="zerarRodada()">🗑️ Zerar Rodada (Limpar Planilha)</button>
     </div>
   </div>
 </div>
-
 <script>
 const API_URL = "https://google.com";
-
 const MAPAS = [
   { nome: "Mina Rochosa", modo: "Pique-Gema", icone: "💎" },
   { nome: "Arco Duplo", modo: "Pique-Gema", icone: "💎" },
@@ -123,29 +85,18 @@ const MAPAS = [
   { nome: "Descampado", modo: "Nocaute", icone: "💀" },
   { nome: "Rocha da Belle", modo: "Nocaute", icone: "💀" }
 ];
-
-let sels = [];
+let sels = new Array();
 let senhaStaffAtual = "";
-const grid = document.getElementById("grid");
-const cnt = document.getElementById("cnt");
-const msg = document.getElementById("msg");
-const selSlot = document.getElementById("sl");
-
-function avisar(t, c) {
-  msg.textContent = t;
-  msg.className = "msg " + c;
-  msg.style.display = "block";
-}
-
+const grid = document.getElementById("grid"), cnt = document.getElementById("cnt"), msg = document.getElementById("msg"), selSlot = document.getElementById("sl");
+function avisar(t, c) { msg.textContent = t; msg.className = "msg " + c; msg.style.display = "block"; }
 function render() {
   cnt.textContent = sels.length + " / 3";
   document.querySelectorAll(".card").forEach(function(el, i) {
-    const p = sels.findIndex(function(m) { return m.nome === MAPAS[i].nome; });
+    const p = sels.findIndex(function(m) { return m.nome === MAPAS.at(i).nome; });
     el.classList.toggle("sel", p !== -1);
     el.querySelector(".tag").textContent = p !== -1 ? "Mapa " + (p + 1) : "";
   });
 }
-
 MAPAS.forEach(function(m) {
   const d = document.createElement("div");
   d.className = "card";
@@ -153,34 +104,28 @@ MAPAS.forEach(function(m) {
   d.onclick = function() {
     msg.style.display = "none";
     const idx = sels.findIndex(function(x) { return x.nome === m.nome; });
-    if (idx !== -1) {
-      sels.splice(idx, 1);
-    } else {
+    if (idx !== -1) sels.splice(idx, 1);
+    else {
       if (sels.length >= 3) return avisar("⚠️ Máximo de 3 mapas!", "err");
-      if (sels.some(function(x) { return x.modo === m.modo; })) return avisar("⚠️ Modo " + m.modo + " já escolhido! Selecione 3 modos diferentes.", "err");
+      if (sels.some(function(x) { return x.modo === m.modo; })) return avisar("⚠️ Modo " + m.modo + " já escolhido!", "err");
       sels.push(m);
     }
     render();
   };
   grid.appendChild(d);
 });
-
 async function atualizarSlots() {
   try {
     const r = await fetch(API_URL);
     const data = await r.json();
-    const ocupados = data.slotsOcupados || [];
+    const ocupados = data.slotsOcupados || new Array();
     selSlot.innerHTML = '<option value="">Selecione o número do time...</option>';
     for (let i = 1; i <= 12; i++) {
       const nomeTime = "Time " + String(i).padStart(2, "0");
       const opt = document.createElement("option");
       opt.value = nomeTime;
-      if (ocupados.includes(nomeTime)) {
-        opt.textContent = nomeTime + " — ❌ OCUPADO";
-        opt.disabled = true;
-      } else {
-        opt.textContent = nomeTime + " — ✅ Livre";
-      }
+      if (ocupados.includes(nomeTime)) { opt.textContent = nomeTime + " — ❌ OCUPADO"; opt.disabled = true; }
+      else { opt.textContent = nomeTime + " — ✅ Livre"; }
       selSlot.appendChild(opt);
     }
   } catch (err) {
@@ -192,4 +137,70 @@ async function atualizarSlots() {
   }
 }
 atualizarSlots();
-
+document.getElementById("frm").onsubmit = async function(e) {
+  e.preventDefault();
+  if (localStorage.getItem("jx_ja_enviou") === "sim") return avisar("⚠️ Este aparelho já registrou uma equipe!", "err");
+  if (sels.length !== 3) return avisar("⚠️ Selecione 3 mapas (3 modos diferentes)!", "err");
+  const btn = document.getElementById("btn");
+  btn.disabled = true; btn.textContent = "Registrando...";
+  try {
+    const r = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        equipe: document.getElementById("eq").value.trim(),
+        lider: document.getElementById("cap").value.trim(),
+        membros: document.getElementById("membros").value.trim(),
+        slot: selSlot.value,
+        mapas: sels.map(function(m) { return m.icone + " " + m.nome + " (" + m.modo + ")"; })
+      })
+    });
+    const res = await r.json();
+    if (res.status === "ok") {
+      localStorage.setItem("jx_ja_enviou", "sim");
+      avisar("✅ Equipe registrada!", "ok");
+      e.target.reset(); sels = new Array(); render(); atualizarSlots();
+    } else { avisar("⚠️ " + (res.mensagem || "Erro ao registrar."), "err"); atualizarSlots(); }
+  } catch (err) { avisar("❌ Erro de conexão.", "err"); }
+  finally { btn.disabled = false; btn.textContent = "🔥 REGISTRAR EQUIPE"; }
+};
+async function abrirStaff() {
+  const s = prompt("Digite a senha da Staff Madevil MANOR:");
+  if (!s) return;
+  senhaStaffAtual = s;
+  document.getElementById("painelStaff").style.display = "block";
+  await carregarDadosStaff();
+}
+async function carregarDadosStaff() {
+  const box = document.getElementById("conteudoStaff");
+  box.innerHTML = "Buscando votos e equipes...";
+  try {
+    const r = await fetch(API_URL + "?senha=" + encodeURIComponent(senhaStaffAtual));
+    const data = await r.json();
+    if (data.equipes.length === 0 && Object.keys(data.votosMapas).length === 0 && data.slotsOcupados.length > 0) {
+      box.innerHTML = '<span style="color:#ef4444">❌ Senha incorreta!</span>'; return;
+    }
+    const ranking = Object.entries(data.votosMapas).sort(function(a, b) { return b.at(1) - a.at(1); });
+    let html = '<h4 style="margin:8px 0;color:#fca5a5">🗺️ RANKING DE VOTOS (' + data.equipes.length + '/12 Times)</h4>';
+    if (ranking.length === 0) html += "<p>Nenhum voto registrado ainda.</p>";
+    ranking.forEach(function(item, idx) {
+      html += '<div class="placar-item"><span><strong>#' + (idx + 1) + '</strong> ' + item.at(0) + '</span><strong>' + item.at(1) + ' voto(s)</strong></div>';
+    });
+    html += '<h4 style="margin:14px 0 8px;color:#fca5a5">🛡️ EQUIPES INSCRITAS</h4>';
+    if (data.equipes.length === 0) html += "<p>Nenhuma equipe inscrita ainda.</p>";
+    data.equipes.forEach(function(eq) {
+      html += '<div class="equipe-item"><strong>' + eq.slot + ' — ' + eq.equipe + '</strong> (' + eq.dataHora + ')<br>👑 <strong>Líder:</strong> ' + eq.lider + '<br>👥 <strong>Membros:</strong> ' + eq.membros.replace(/\n/g, " | ") + '<br>🗺️ <strong>Mapas:</strong> ' + eq.mapas.join(" • ") + '</div>';
+    });
+    box.innerHTML = html;
+  } catch (err) { box.innerHTML = "❌ Erro ao carregar dados."; }
+}
+async function zerarRodada() {
+  if (!confirm("⚠️ Tem certeza que deseja APAGAR todos os times e zerar os votos?")) return;
+  try {
+    const r = await fetch(API_URL, { method: "POST", body: JSON.stringify({ acao: "zerar", senha: senhaStaffAtual }) });
+    const res = await r.json();
+    alert(res.mensagem); atualizarSlots(); carregarDadosStaff();
+  } catch (err) { alert("Erro ao zerar."); }
+}
+</script>
+</body>
+</html>
