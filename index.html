@@ -107,9 +107,8 @@ textarea{resize:vertical;min-height:85px}
 </div>
 
 <script>
-const API_URL = "https://google.com";
+const API_URL = "https://script.google.com/macros/s/AKfycbzZER_alGitXWsU9wORWxFC-2Kra7dhV96VRQQJN8AhvRUt-pQLL8Tk6DdnvH5lijpofw/exec";
 
-// MAPAS RANQUEADOS (EDITE AQUI SEMPRE QUE A ROTAÇÃO MUDAR)
 const MAPAS = [
   { nome: "Mina Rochosa", modo: "Pique-Gema", icone: "💎" },
   { nome: "Arco Duplo", modo: "Pique-Gema", icone: "💎" },
@@ -185,3 +184,6 @@ async function atualizarSlots() {
 }
 atualizarSlots();
 
+document.getElementById("frm").onsubmit = async e => {
+  e.preventDefault();
+  if (localStorage.getItem("jx_ja_enviou") === "sim") {
