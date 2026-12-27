@@ -71,6 +71,7 @@ textarea{resize:vertical;min-height:85px}
 </div>
 <script>
 const API_URL = "https://google.com";
+
 const MAPAS = [
   { nome: "Mina Rochosa", modo: "Pique-Gema", img: "https://nocookie.net" },
   { nome: "Arco Duplo", modo: "Pique-Gema", img: "https://nocookie.net" },
@@ -82,13 +83,15 @@ const MAPAS = [
   { nome: "Estrela Cadente", modo: "Caça-Estrelas", img: "https://gstatic.com" },
   { nome: "Anel de Fogo", modo: "Zona Estratégica", img: "https://gstatic.com" },
   { nome: "Besouros Brigões", modo: "Zona Estratégica", img: "https://gstatic.com" },
-  { nome: "Descampado", modo: "Nocaute", img: "https://gstatic.com" },
-  { nome: "Rocha da Belle", modo: "Nocaute", img: "https://gstatic.com" }
+  { nome: "Rocha da Belle", modo: "Nocaute", img: "https://gstatic.com" },
+  { nome: "Descampado", modo: "Nocaute", img: "https://gstatic.com" }
 ];
 let sels = new Array();
 let senhaStaffAtual = "";
 const grid = document.getElementById("grid"), cnt = document.getElementById("cnt"), msg = document.getElementById("msg"), selSlot = document.getElementById("sl");
+
 function avisar(t, c) { msg.textContent = t; msg.className = "msg " + c; msg.style.display = "block"; }
+
 function render() {
   cnt.textContent = sels.length + " / 3";
   document.querySelectorAll(".card").forEach(function(el, i) {
@@ -97,6 +100,7 @@ function render() {
     el.querySelector(".tag").textContent = p !== -1 ? "Mapa " + (p + 1) : "";
   });
 }
+
 MAPAS.forEach(function(m) {
   const d = document.createElement("div");
   d.className = "card";
@@ -114,6 +118,7 @@ MAPAS.forEach(function(m) {
   };
   grid.appendChild(d);
 });
+
 async function atualizarSlots() {
   try {
     const r = await fetch(API_URL);
@@ -137,6 +142,7 @@ async function atualizarSlots() {
   }
 }
 atualizarSlots();
+
 document.getElementById("frm").onsubmit = async function(e) {
   e.preventDefault();
   if (localStorage.getItem("jx_ja_enviou") === "sim") return avisar("⚠️ Este aparelho já registrou uma equipe!", "err");
@@ -163,6 +169,7 @@ document.getElementById("frm").onsubmit = async function(e) {
   } catch (err) { avisar("❌ Erro de conexão.", "err"); }
   finally { btn.disabled = false; btn.textContent = "🔥 REGISTRAR EQUIPE"; }
 };
+
 async function abrirStaff() {
   const s = prompt("Digite a senha da Staff Madevil MANOR:");
   if (!s) return;
@@ -170,6 +177,7 @@ async function abrirStaff() {
   document.getElementById("painelStaff").style.display = "block";
   await carregarDadosStaff();
 }
+
 async function carregarDadosStaff() {
   const box = document.getElementById("conteudoStaff");
   box.innerHTML = "Buscando votos e equipes...";
@@ -193,6 +201,7 @@ async function carregarDadosStaff() {
     box.innerHTML = html;
   } catch (err) { box.innerHTML = "❌ Erro ao carregar dados."; }
 }
+
 async function zerarRodada() {
   if (!confirm("⚠️ Tem certeza que deseja APAGAR todos os times e zerar os votos?")) return;
   try {
